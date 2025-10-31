@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="todo-container">
+        <div class="todo-head">
+            <h1 class="todo-title">My Todo App</h1>
+            <form class="todo-add">
+                <input type="text" id="todo-input" name="todo-input" placeholder="Add task">
+                <button type="submit">Add Todo</button>
+            </form>
+            <nav class="btn-ctrls">
+                <button data-active="true" data-state="all">All</button>
+                <button data-active="" data-state="active">Active</button>
+                <button data-active="" data-state="completed">Completed</button>
+            </nav>
+        </div>
+        <div class="todo-body">
+            <h2 class="todo-count"></h2>
+            <ul class="todo-task-container" data-state="all">
+                <li class="todo-task" id="1">
+                    <div class="task-body">
+                        <input type="checkbox">
+                        <span>OPEN SPRINGBOOT BACKEND BEFORE ENTERING NEW TODOS: REFRESH SITE AFTER BACKEND
+                            STARTS</span>
+                    </div>
+                    <sub data-date>2025-10-30</sub>
+                </li>
+            </ul>
+        </div>
+        <dialog data-edit data-task-id="">
+            <div class="dia-container">
+                <div class="dia-head">
+                    <h2>Edit Task</h2>
+                    <button data-action="delete">Delete</button>
+                </div>
+                <input type="text">
+                <div class="dia-ctrls">
+                    <button data-action="cancel">Cancel</button>
+                    <button data-action="save">Save</button>
+                </div>
+            </div>
+        </dialog>
+        <dialog data-state="">
+            <h2></h2>
+            <sub>click anywhere to close</sub>
+        </dialog>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+:root {
+    --primary-color: blue;
+    --secondary-color: lightblue;
+    --accent-color: darkblue;
+    --background-color: white;
+    --text-color: #333;
+    --grayed-out-color: #d9d9d9;
+    --delete-color: red;
+    --save-color: green;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.todo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid var(--accent-color);
+    padding: 20px;
+    height: 600px;
+    width: 500px;
+    touch-action: manipulation;
+}
+
+.todo-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.todo-title {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin: 5px;
+}
+
+.todo-add {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+#todo-input {
+    width: 70%;
+    padding: 5px;
+    color: var(--text-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+    outline: 1px solid var(--accent-color);
+}
+
+.todo-add button {
+    flex: 1;
+    padding: 5x;
+    color: var(--background-color);
+    background-color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+}
+
+.btn-ctrls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding: 5px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.btn-ctrls button {
+    flex: 1 1;
+    font-size: 1rem;
+    padding: 5px;
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 300ms ease-in-out;
+}
+
+.todo-add button:hover {
+    background-color: #000063;
+}
+
+.btn-ctrls button:hover {
+    color: var(--background-color);
+    background-color: var(--primary-color);
+}
+
+.todo-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.todo-count {
+    color: var(--accent-color);
+    margin: 5px;
+}
+
+.todo-task-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    list-style: none;
+    width: 100%;
+    padding: 5px;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+}
+
+.todo-task {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    transition: all 300ms ease-in-out;
+}
+
+.task-head,
+.task-body {
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.task-head {
+    justify-content: space-between;
+}
+
+.task-body {
+    justify-content: flex-start;
+    gap: 5px;
+}
+
+.task-head button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3px;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+.task-body input[type="checkbox"],
+.task-body input[type="checkbox"]::before {
+    flex: 0 0 40px;
+    height: 40px;
+    outline: 1px solid var(--accent-color);
+    outline-offset: -1px;
+    accent-color: var(--accent-color);
+}
+
+.task-body span {
+    flex: 1 1 300px;
+    height: 40px;
+    display: inline-block;
+    /* max-width: 90%; */
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+
+.btn-ctrls [data-active="true"] {
+    color: var(--background-color);
+    background-color: var(--primary-color);
+}
+
+dialog[data-edit] {
+    margin: auto;
+    padding: 20px;
+    width: 450px;
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+}
+
+.dia-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dia-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dia-head button {
+    padding: 5px 10px;
+    color: var(--background-color);
+    background-color: var(--delete-color);
+    border: 1px solid black;
+    border-radius: 8px;
+}
+
+.dia-head button:hover {
+    color: var(--background-color);
+    background-color: rgba(255, 0, 0, 0.707);
+}
+
+.dia-he button:focus-visible {
+    color: var(--background-color);
+    border: 2px solid var(--delete-color);
+}
+
+dialog[data-edit] input {
+    padding: 8px;
+    width: 100%;
+    outline: 2px solid var(--accent-color);
+    outline-offset: -1px;
+    accent-color: var(--accent-color);
+    border-radius: 10px;
+}
+
+.dia-ctrls {
+    display: inherit;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dia-ctrls button {
+    flex: 1;
+    padding: 5px;
+    max-width: 150px;
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    transition: all 300ms ease-in-out;
+    cursor: pointer;
+}
+
+.dia-ctrls button:hover {
+    color: var(--background-color);
+    background-color: var(--primary-color);
+}
+
+.dia-ctrls button:focus-visible {
+    color: var(--background-color);
+    background-color: var(--primary-color);
+}
+
+dialog[data-state] {
+    text-align: center;
+    margin: auto;
+    padding: 20px;
+    width: 300px;
+    height: 200px;
+    border-radius: 15px;
+}
+
+dialog[data-state] h2 {
+    font-size: 2rem;
+    margin: 20px;
+}
+
+dialog[data-state="updated"] {
+    border: 2px solid var(--save-color);
+
+}
+
+dialog[data-state="deleted"] {
+    border: 2px solid var(--delete-color);
+
+}
